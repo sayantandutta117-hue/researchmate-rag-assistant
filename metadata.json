@@ -1,0 +1,6 @@
+{
+  "name": "ResearchMate",
+  "description": "AI-powered academic research assistant for PDF ingestion, hybrid RAG retrieval, grounded citations, paper comparison, literature reviews, gap analysis, and OpenAlex discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

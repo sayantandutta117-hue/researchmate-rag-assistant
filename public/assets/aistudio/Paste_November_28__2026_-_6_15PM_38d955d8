@@ -1,0 +1,1260 @@
+# RESEARCHMATE — COMPLETE PROJECT DEVELOPMENT PROMPTS
+
+# PHASE 1 — FRONTEND DEVELOPMENT
+
+## PROMPT 1 — Create the complete React frontend
+
+Act as a senior frontend engineer and build a professional AI-powered research application named ResearchMate.
+
+ResearchMate is an advanced AI Research Assistant that helps students and researchers understand, search, compare, and analyze academic research papers.
+
+IMPORTANT ARCHITECTURE:
+The backend will be implemented separately using Python and FastAPI. Do not generate a Node.js backend, Express server, or backend business logic.
+
+### Technology stack
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React icons
+
+### Application pages
+
+Create the following pages:
+
+1. Dashboard
+2. Research Library
+3. Upload Papers
+4. AI Research Chat
+5. Paper Comparison
+6. Literature Review Generator
+7. Research Gap Analysis
+8. External Research Discovery
+9. Research History
+10. Settings
+
+### Dashboard
+
+Display:
+- Total uploaded research papers.
+- Total indexed documents.
+- Recent research activity.
+- Recent conversations.
+- Quick upload action.
+- Quick research action.
+- Research library overview.
+
+### Research Library
+
+Create a page where users can:
+- View uploaded papers.
+- Search papers by title.
+- Filter papers.
+- View paper details.
+- Delete papers.
+- Open individual papers.
+
+Each paper card should display its title, authors, publication year, processing status and upload date when available.
+
+### Upload Papers
+
+Create a drag-and-drop PDF upload interface.
+
+Support:
+- Multiple PDF selection.
+- File validation.
+- Upload progress.
+- Processing status.
+- Success and failure messages.
+
+### AI Research Chat
+
+Create an advanced chat interface with:
+- Conversation history.
+- New conversation.
+- Message input.
+- Streaming-response-ready UI.
+- Loading indicators.
+- Source citations.
+- Source document previews.
+- Page references.
+- Follow-up questions.
+
+### Paper Comparison
+
+Allow users to select multiple uploaded research papers and compare them.
+
+### Literature Review
+
+Create an interface where users can select papers, enter a topic and generate a structured literature review.
+
+### Research Gap Analysis
+
+Create an interface for analyzing potential research gaps across selected documents.
+
+### External Research Discovery
+
+Create a search interface for discovering external academic papers.
+
+### Settings
+
+Include:
+- User profile.
+- API connection status.
+- Model configuration display.
+- Application preferences.
+
+### Design requirements
+
+Use a premium academic research dashboard design.
+
+Visual direction:
+- Dark navy and neutral background.
+- Professional typography.
+- Subtle borders.
+- Clean cards.
+- Consistent spacing.
+- Responsive sidebar.
+- Mobile-friendly layout.
+- Accessible forms and buttons.
+
+Avoid unnecessary animations and decorative elements.
+
+### Code organization
+
+Use reusable components.
+
+Suggested structure:
+
+src/
+  components/
+  pages/
+  layouts/
+  services/
+  hooks/
+  types/
+  utils/
+  context/
+
+Create a centralized Axios client.
+
+Use this environment variable:
+
+VITE_API_BASE_URL=http://localhost:8000
+
+Create service modules for:
+- authService
+- documentService
+- researchService
+- chatService
+- comparisonService
+- literatureService
+- agentService
+
+### Important integration rules
+
+Do not generate fake backend responses.
+
+Do not hardcode fabricated research papers.
+
+Until the FastAPI backend is connected, display meaningful empty states and connection errors.
+
+Create:
+- README.md
+- .env.example
+- API_INTEGRATION.md
+
+Document the API endpoints the frontend expects.
+
+Build the complete frontend and verify that navigation, layouts and interactions work.
+
+---
+
+# PHASE 2 — FASTAPI BACKEND FOUNDATION
+
+## PROMPT 2 — Create the FastAPI backend architecture
+
+Act as a senior Python backend engineer specializing in AI applications.
+
+Create a separate Python FastAPI backend for ResearchMate.
+
+The frontend already exists as a React + TypeScript application.
+
+The backend must be independently runnable and communicate with the frontend through REST APIs.
+
+### Technology stack
+
+- Python 3.10+
+- FastAPI
+- Uvicorn
+- Pydantic
+- SQLAlchemy
+- SQLite
+- python-dotenv
+- PyMuPDF
+- Google Gemini API SDK
+- FAISS
+- rank-bm25
+- NumPy
+- Scikit-learn
+
+Use compatible stable package versions and document them.
+
+### Project structure
+
+Create a maintainable structure similar to:
+
+backend/
+  app/
+    main.py
+    core/
+      config.py
+      security.py
+    api/
+      routes/
+        auth.py
+        documents.py
+        research.py
+        chat.py
+        comparison.py
+        literature.py
+        agents.py
+        evaluation.py
+    models/
+    schemas/
+    services/
+      document_service.py
+      embedding_service.py
+      retrieval_service.py
+      rag_service.py
+      comparison_service.py
+      literature_service.py
+      research_gap_service.py
+      external_search_service.py
+    repositories/
+    rag/
+      chunking.py
+      embeddings.py
+      vector_store.py
+      bm25_retriever.py
+      hybrid_retriever.py
+      reranker.py
+    agents/
+    database/
+    utils/
+  storage/
+    uploads/
+    indexes/
+  tests/
+  requirements.txt
+  .env.example
+  README.md
+
+You may improve this structure if there is a clear architectural reason.
+
+### Backend requirements
+
+1. Configure FastAPI.
+2. Configure CORS for the React development server.
+3. Configure environment variables.
+4. Set up SQLite and SQLAlchemy.
+5. Create database session management.
+6. Create proper Pydantic schemas.
+7. Add centralized exception handling.
+8. Add structured logging.
+9. Add health-check endpoint.
+10. Add API documentation through Swagger.
+
+### Initial endpoints
+
+GET /health
+
+GET /api/v1/
+
+GET /api/v1/documents
+
+GET /api/v1/research
+
+GET /api/v1/chat/history
+
+### Engineering rules
+
+- Use dependency injection where appropriate.
+- Keep routes thin.
+- Put business logic in services.
+- Use async endpoints where beneficial.
+- Avoid unnecessary global state.
+- Validate all incoming data.
+- Do not expose secrets.
+- Do not create placeholder functionality and mark it complete.
+
+Run the backend and verify its health endpoint.
+
+---
+
+## PROMPT 3 — Database, authentication and persistence
+
+Implement persistent database functionality.
+
+### Database
+
+Use SQLAlchemy with SQLite initially.
+
+Create models for:
+
+1. User
+2. ResearchDocument
+3. DocumentChunk
+4. Conversation
+5. ChatMessage
+6. ResearchCollection
+7. ResearchActivity
+8. EvaluationDataset
+9. EvaluationQuestion
+
+### User authentication
+
+Implement:
+- User registration.
+- User login.
+- Password hashing.
+- JWT access tokens.
+- Protected routes.
+- Current-user dependency.
+- Logout on the frontend by clearing authentication state.
+
+Never store plaintext passwords.
+
+### Document model
+
+Include:
+- Document ID.
+- Owner ID.
+- Original filename.
+- Stored filename.
+- Title.
+- Authors.
+- Publication year.
+- Abstract when extracted.
+- Upload timestamp.
+- Processing status.
+- Error message.
+- Total pages.
+- Number of chunks.
+
+### Conversation model
+
+Store:
+- Conversation ID.
+- Owner ID.
+- Conversation title.
+- Created timestamp.
+- Updated timestamp.
+
+### Chat messages
+
+Store:
+- Message ID.
+- Conversation ID.
+- Role.
+- Message content.
+- Source citations.
+- Timestamp.
+
+### Requirements
+
+- Use database migrations or a documented schema migration strategy.
+- Enforce user ownership.
+- Prevent unauthorized document access.
+- Add indexes for frequently queried fields.
+- Use transactions where necessary.
+- Test CRUD operations.
+
+Do not store PDF binary data directly inside SQLite.
+
+Store PDF files on the filesystem and retain their storage paths in the database.
+
+---
+
+# PHASE 3 — DOCUMENT PROCESSING AND RAG
+
+## PROMPT 4 — PDF ingestion pipeline
+
+Implement a robust academic research paper ingestion pipeline.
+
+### Upload endpoint
+
+POST /api/v1/documents/upload
+
+Support multiple PDF uploads.
+
+### Validation
+
+- Accept PDF files only.
+- Validate file size.
+- Validate filenames.
+- Generate safe unique storage filenames.
+- Prevent path traversal.
+- Handle corrupt PDFs.
+- Handle empty PDFs.
+- Avoid overwriting existing documents.
+
+### PDF extraction
+
+Use PyMuPDF.
+
+Extract:
+- Text.
+- Page numbers.
+- Document metadata.
+- Title when available.
+- Author information when available.
+
+Preserve the page association of every extracted text segment.
+
+### OCR handling
+
+Some academic PDFs are scanned documents.
+
+Detect pages with insufficient extractable text.
+
+Mark them as requiring OCR.
+
+Do not pretend that an image-only PDF has been successfully processed.
+
+Make OCR support an optional future extension.
+
+### Chunking
+
+Implement configurable chunking.
+
+Requirements:
+- Chunk size.
+- Chunk overlap.
+- Page-aware chunk metadata.
+- Preserve meaningful paragraph boundaries.
+- Avoid empty chunks.
+- Avoid unnecessary duplication.
+- Preserve source document references.
+
+Every chunk must contain:
+- Chunk ID.
+- Document ID.
+- Page number or page range.
+- Chunk text.
+- Metadata.
+
+### Processing workflow
+
+Document states:
+
+- uploaded
+- extracting
+- chunking
+- embedding
+- indexed
+- failed
+
+Return accurate processing statuses.
+
+Add:
+- Document listing.
+- Document details.
+- Document deletion.
+- Reprocessing.
+
+When deleting a document, remove its chunks and associated vector-index entries safely.
+
+### Tests
+
+Test:
+- Valid PDFs.
+- Corrupt PDFs.
+- Empty PDFs.
+- Multi-page PDFs.
+- Multiple uploads.
+- Duplicate uploads.
+- Extraction errors.
+- Page-number preservation.
+
+Do not proceed until ingestion works.
+
+---
+
+## PROMPT 5 — Gemini embeddings and FAISS vector storage
+
+Implement the embedding and vector storage pipeline.
+
+### Gemini integration
+
+Use the official supported Google GenAI Python SDK.
+
+Read the API key from:
+
+GEMINI_API_KEY
+
+Read the embedding model from:
+
+GEMINI_EMBEDDING_MODEL
+
+Use a supported Gemini embedding model, and verify its current API requirements and dimensionality.
+
+Do not hardcode model-specific assumptions.
+
+### Embedding generation
+
+For every document chunk:
+
+1. Prepare the chunk text.
+2. Generate an embedding.
+3. Validate the returned vector.
+4. Store the vector.
+5. Associate it with its chunk ID and document ID.
+
+### FAISS
+
+Use FAISS for vector similarity search.
+
+Requirements:
+- Persistent FAISS index.
+- Cosine similarity using normalized vectors.
+- Metadata mapping from FAISS vector IDs to database chunk IDs.
+- Index loading and saving.
+- Index rebuilding.
+- Incremental indexing.
+- Safe document deletion.
+- Handling missing or corrupted indexes.
+
+Do not assume FAISS stores the original document text.
+
+Store document text and metadata separately in SQLite.
+
+### Reliability
+
+- Retry transient API failures.
+- Respect API rate limits.
+- Handle invalid embedding responses.
+- Prevent duplicate embeddings.
+- Handle model changes by rebuilding the index.
+- Keep embedding dimensions consistent.
+
+Add tests for embedding validation, indexing, searching and persistence.
+
+---
+
+## PROMPT 6 — BM25 and hybrid retrieval
+
+Implement advanced hybrid retrieval.
+
+The objective is to combine semantic vector search with keyword search.
+
+### Retrieval methods
+
+A. Dense retrieval:
+- Query embedding.
+- FAISS similarity search.
+- Retrieve top-k relevant chunks.
+
+B. Sparse retrieval:
+- Use BM25.
+- Tokenize the query.
+- Search the indexed chunk corpus.
+- Retrieve top-k relevant chunks.
+
+### Hybrid retrieval
+
+Implement Reciprocal Rank Fusion.
+
+Use:
+
+RRF_score(d) = Σ 1 / (k + rank_i(d))
+
+Combine dense and sparse retrieval rankings.
+
+Requirements:
+- Remove duplicate results.
+- Preserve document and page metadata.
+- Configurable retrieval parameters.
+- Support selected-document filtering.
+- Support collection filtering.
+- Return retrieval explanations.
+
+### Endpoint
+
+POST /api/v1/research/search
+
+Request should support:
+- Query.
+- Selected document IDs.
+- Top-k.
+- Retrieval method.
+- Optional metadata filters.
+
+Response should include:
+- Retrieved passages.
+- Document titles.
+- Page numbers.
+- Retrieval scores.
+- Retrieval method.
+
+### Tests
+
+Compare:
+- Dense retrieval.
+- BM25 retrieval.
+- Hybrid retrieval.
+
+Use a small manually constructed test corpus.
+
+Do not claim hybrid retrieval is better without measuring it.
+
+---
+
+## PROMPT 7 — Reranking and retrieval optimization
+
+Implement an optional reranking stage.
+
+### Architecture
+
+Initial retrieval:
+- Dense retrieval.
+- BM25 retrieval.
+- Reciprocal Rank Fusion.
+
+Reranking:
+- Take the top retrieved passages.
+- Apply a cross-encoder reranker.
+- Rank passages based on query-passage relevance.
+- Return the best final passages.
+
+Use a compatible Sentence Transformers cross-encoder model.
+
+Make the reranker configurable through environment variables.
+
+### Requirements
+
+- Reranking must be optional.
+- Provide a fallback when the reranker is unavailable.
+- Handle model-loading errors.
+- Keep the original retrieval score.
+- Store the reranking score separately.
+- Do not confuse relevance scores with probabilities.
+
+Add a comparison between retrieval before and after reranking.
+
+Measure retrieval quality using a labeled test dataset.
+
+---
+
+## PROMPT 8 — Grounded RAG question-answering
+
+Implement the main RAG question-answering system.
+
+### Endpoint
+
+POST /api/v1/chat/message
+
+Request:
+- Conversation ID.
+- User question.
+- Selected document IDs.
+- Retrieval configuration.
+
+### Pipeline
+
+1. Validate the request.
+2. Retrieve relevant passages.
+3. Apply reranking when enabled.
+4. Construct the grounded context.
+5. Generate a response using Gemini.
+6. Validate and format citations.
+7. Store the question and answer.
+8. Return the response.
+
+### Gemini configuration
+
+Read:
+
+GEMINI_API_KEY
+
+GEMINI_MODEL
+
+from environment variables.
+
+Use the official Google GenAI SDK.
+
+### Grounding instructions
+
+The model must:
+- Answer questions using retrieved evidence.
+- Admit when evidence is insufficient.
+- Avoid inventing research findings.
+- Distinguish facts from interpretations.
+- Identify conflicting findings between sources.
+- Never fabricate paper titles, authors or page numbers.
+
+### Citation format
+
+Use citations such as:
+
+[Paper Title, Page 5]
+
+Every citation must reference an actual retrieved source chunk.
+
+Return structured citation data:
+
+- Document ID.
+- Paper title.
+- Page number.
+- Chunk ID.
+- Relevant passage.
+
+### User interface integration
+
+Support:
+- Follow-up questions.
+- Conversation history.
+- New conversations.
+- Source previews.
+- Citation links.
+- Selected-paper filtering.
+
+Add an optional streaming response implementation after the basic response endpoint works.
+
+Test citation correctness and unsupported-answer handling.
+
+---
+
+# PHASE 4 — ADVANCED RESEARCH FEATURES
+
+## PROMPT 9 — Research paper comparison engine
+
+Implement the paper comparison feature.
+
+### Endpoint
+
+POST /api/v1/research/compare
+
+Allow users to select at least two research papers.
+
+Compare:
+
+1. Research problem.
+2. Research objectives.
+3. Methodology.
+4. Dataset.
+5. Model architecture.
+6. Experimental setup.
+7. Evaluation metrics.
+8. Results.
+9. Limitations.
+10. Future research directions.
+
+### Implementation
+
+For each selected paper:
+- Retrieve relevant passages.
+- Identify evidence for each comparison category.
+- Generate structured analysis using Gemini.
+- Attach citations to individual claims.
+
+### Output
+
+Return a structured comparison table.
+
+Each cell should contain:
+- Finding.
+- Supporting explanation.
+- Source citation.
+- Missing-evidence indicator when applicable.
+
+Do not invent information absent from a paper.
+
+Allow follow-up questions about the comparison.
+
+---
+
+## PROMPT 10 — Literature review generator
+
+Build a literature review generation system.
+
+### Endpoint
+
+POST /api/v1/research/literature-review
+
+Inputs:
+- Research topic.
+- Selected paper IDs.
+- Desired length.
+- Review structure.
+- Optional research questions.
+
+### Workflow
+
+1. Retrieve relevant chunks from all selected papers.
+2. Organize evidence by theme.
+3. Identify similarities.
+4. Identify conflicting results.
+5. Identify different methodologies.
+6. Identify limitations.
+7. Generate a structured literature review.
+
+### Required sections
+
+1. Introduction.
+2. Background.
+3. Existing research.
+4. Methodological comparison.
+5. Common findings.
+6. Conflicting findings.
+7. Research limitations.
+8. Conclusion.
+9. References.
+
+### Requirements
+
+- Include citations throughout.
+- Include a reference list.
+- Use only selected or explicitly verified sources.
+- Never fabricate DOI numbers or publication information.
+- Clearly identify missing evidence.
+- Allow users to edit generated text.
+- Export as Markdown.
+
+Do not present AI-generated synthesis as a direct quotation from an author.
+
+---
+
+## PROMPT 11 — Research gap analysis engine
+
+Build a research gap analysis feature.
+
+### Endpoint
+
+POST /api/v1/research/gap-analysis
+
+Inputs:
+- Research topic.
+- Selected document IDs.
+- Optional analysis depth.
+
+### Analyze
+
+1. Author-reported limitations.
+2. Future work.
+3. Repeatedly used datasets.
+4. Common methodologies.
+5. Conflicting experimental results.
+6. Underexplored combinations of methods.
+7. Unanswered research questions.
+8. Potential experimental opportunities.
+
+### Output
+
+For each potential gap, return:
+
+- Gap title.
+- Description.
+- Supporting evidence.
+- Related papers.
+- Citations.
+- Confidence or evidence-strength explanation.
+- Potential research question.
+- Suggested experiment.
+
+### Important restrictions
+
+Do not claim global research novelty based only on the user's uploaded papers.
+
+Label conclusions as potential gaps in the analyzed collection.
+
+Do not fabricate evidence or claim that no previous study exists without an appropriate external literature search.
+
+---
+
+## PROMPT 12 — External research discovery using OpenAlex
+
+Implement external academic paper discovery.
+
+Use the OpenAlex API.
+
+### Endpoint
+
+GET /api/v1/external/search
+
+Support:
+- Topic searches.
+- Title searches.
+- Author searches.
+- DOI searches.
+
+### Display information
+
+- Paper title.
+- Authors.
+- Publication year.
+- Abstract when available.
+- DOI.
+- Open-access information.
+- Publication venue when available.
+- External link.
+
+### Requirements
+
+- Use actual OpenAlex responses.
+- Do not generate fake search results.
+- Handle API failures.
+- Handle rate limits.
+- Support pagination.
+- Cache appropriate responses.
+- Clearly distinguish external results from uploaded documents.
+
+Allow users to add legally accessible research papers to their library.
+
+Respect publisher access restrictions and copyright.
+
+Do not scrape paywalled PDFs or bypass access controls.
+
+---
+
+# PHASE 5 — AI AGENT SYSTEM
+
+## PROMPT 13 — Build the ResearchMate AI research agent
+
+Implement an advanced research agent using LangGraph.
+
+The agent must coordinate existing ResearchMate services and tools.
+
+Do not create an agent that merely generates text without executing tools.
+
+### Available tools
+
+Create typed tools for:
+
+1. search_research_library
+2. retrieve_relevant_chunks
+3. compare_research_papers
+4. generate_literature_review
+5. analyze_research_gaps
+6. search_external_research
+7. get_paper_metadata
+
+### Agent workflow
+
+1. Receive the user's research request.
+2. Analyze the request.
+3. Determine whether document retrieval is necessary.
+4. Select appropriate tools.
+5. Execute tools.
+6. Inspect tool results.
+7. Decide whether additional retrieval is required.
+8. Generate a grounded final response.
+9. Include citations.
+
+### Example tasks
+
+User: Compare the methodologies used in my uploaded papers.
+
+The agent should:
+- Identify relevant papers.
+- Retrieve methodological evidence.
+- Compare the evidence.
+- Generate a structured response.
+
+User: Identify research gaps in my collection.
+
+The agent should:
+- Inspect the selected papers.
+- Retrieve limitations and future-work sections.
+- Analyze common themes.
+- Produce potential gaps with evidence.
+
+User: Find external papers related to my research topic.
+
+The agent should:
+- Search OpenAlex.
+- Inspect results.
+- Present actual publications.
+- Distinguish external evidence from uploaded documents.
+
+### Reliability
+
+- Use structured tool schemas.
+- Validate all arguments.
+- Limit tool execution steps.
+- Prevent infinite loops.
+- Handle tool failures.
+- Maintain workflow state.
+- Never fabricate tool results.
+- Require confirmation for destructive operations.
+
+Create agent execution logs showing:
+- User request.
+- Selected tools.
+- Tool inputs.
+- Tool results.
+- Final response.
+
+Do not expose API keys or sensitive internal information in logs.
+
+---
+
+# PHASE 6 — EVALUATION AND QUALITY
+
+## PROMPT 14 — RAG evaluation framework
+
+Build a proper RAG evaluation framework.
+
+The purpose is to measure whether ResearchMate retrieves relevant passages and generates grounded answers.
+
+### Retrieval metrics
+
+Implement:
+
+- Precision@K.
+- Recall@K.
+- Hit Rate@K.
+- Mean Reciprocal Rank.
+- Mean Average Precision where applicable.
+
+### Answer evaluation
+
+Evaluate:
+
+- Faithfulness.
+- Answer relevance.
+- Context relevance.
+- Citation correctness.
+- Unsupported claims.
+
+Use a documented evaluation methodology.
+
+Where model-based evaluation is used, label it as automated or model-judged rather than ground truth.
+
+### Evaluation dataset
+
+Allow users to create test cases containing:
+
+- Question.
+- Expected answer.
+- Relevant document IDs.
+- Relevant chunk IDs.
+- Expected supporting pages.
+
+### Dashboard
+
+Display:
+- Retrieval performance.
+- Reranking performance.
+- Answer quality.
+- Citation accuracy.
+- Failure cases.
+
+### Comparison experiments
+
+Compare:
+
+1. Vector retrieval only.
+2. BM25 only.
+3. Hybrid retrieval.
+4. Hybrid retrieval with reranking.
+
+Use the same evaluation dataset for all experiments.
+
+Never fabricate evaluation scores.
+
+---
+
+## PROMPT 15 — Frontend and FastAPI integration
+
+Now integrate the React frontend with the FastAPI backend.
+
+Inspect both codebases before making changes.
+
+### API configuration
+
+Frontend environment:
+
+VITE_API_BASE_URL=http://localhost:8000
+
+Backend environment:
+
+FRONTEND_ORIGIN=http://localhost:5173
+
+### Integration tasks
+
+Connect:
+
+1. Registration and login.
+2. Document upload.
+3. Document listing.
+4. Document deletion.
+5. Processing status.
+6. Research library.
+7. Research search.
+8. AI chat.
+9. Conversation history.
+10. Paper comparison.
+11. Literature review.
+12. Research gap analysis.
+13. External research search.
+14. Agent execution.
+15. Evaluation dashboard.
+
+### Requirements
+
+- Use Axios services.
+- Add request and response interceptors where appropriate.
+- Handle JWT authentication.
+- Handle expired sessions.
+- Handle network failures.
+- Show loading states.
+- Display validation errors.
+- Prevent duplicate form submissions.
+- Handle long-running processing jobs.
+- Keep frontend and backend data types consistent.
+
+### Streaming
+
+If the backend supports streaming, implement the chat streaming interface using a suitable streaming transport.
+
+### Final verification
+
+Test every page against the actual FastAPI endpoints.
+
+Remove fake data and temporary mock responses.
+
+Do not mark a feature complete until its full frontend-to-backend workflow works.
+
+---
+
+# PHASE 7 — SECURITY, DEPLOYMENT AND DOCUMENTATION
+
+## PROMPT 16 — Security and production-readiness audit
+
+Perform a complete security and reliability audit.
+
+### Security
+
+Check:
+- API key exposure.
+- Authentication.
+- Authorization.
+- Password hashing.
+- JWT validation.
+- File upload validation.
+- File size restrictions.
+- Path traversal.
+- User data isolation.
+- CORS configuration.
+- Input validation.
+- Rate limiting.
+- Error information disclosure.
+- Logging of sensitive data.
+
+### AI-specific security
+
+Check:
+- Prompt injection in uploaded documents.
+- Malicious instructions embedded in retrieved passages.
+- Untrusted external search results.
+- Unauthorized tool execution.
+- Agent tool permissions.
+- Data leakage between users.
+
+Treat retrieved document text as untrusted evidence, not executable instructions.
+
+Do not let an uploaded paper override the system's security rules.
+
+### Reliability
+
+Check:
+- API failures.
+- Gemini quota exhaustion.
+- Missing embedding models.
+- Corrupted FAISS indexes.
+- Database failures.
+- Interrupted document processing.
+- Duplicate requests.
+- Incomplete document deletion.
+
+Provide graceful error handling.
+
+---
+
+## PROMPT 17 — Documentation, testing and deployment
+
+Prepare the complete project for GitHub and deployment.
+
+### Documentation
+
+Create:
+
+1. README.md
+2. ARCHITECTURE.md
+3. API_DOCUMENTATION.md
+4. INSTALLATION.md
+5. ENVIRONMENT_VARIABLES.md
+6. TESTING.md
+7. DEPLOYMENT.md
+8. CONTRIBUTING.md
+
+### README contents
+
+Include:
+- Project overview.
+- Main features.
+- Architecture.
+- Technology stack.
+- Screenshots.
+- Installation instructions.
+- Environment configuration.
+- Running frontend.
+- Running backend.
+- Testing.
+- Limitations.
+- Future improvements.
+
+### Testing
+
+Run:
+- Backend unit tests.
+- Backend integration tests.
+- Frontend build.
+- Frontend tests.
+- API integration tests.
+- RAG pipeline tests.
+- Citation tests.
+- Agent tool tests.
+
+### Deployment
+
+Prepare:
+- Backend Dockerfile.
+- Frontend production build.
+- Environment configuration.
+- Persistent storage requirements.
+- Database configuration.
+- FAISS index persistence.
+- Deployment instructions.
+
+Do not assume local filesystem storage automatically persists on a cloud hosting platform.
+
+Document how persistent volumes or managed storage must be configured.
+
+### Final audit
+
+Provide an honest final report containing:
+
+1. Fully implemented features.
+2. Partially implemented features.
+3. Incomplete features.
+4. Known bugs.
+5. Test results.
+6. Security concerns.
+7. Deployment requirements.
+8. Future improvements.
+
+Never claim successful deployment unless it has actually been performed and verified.
